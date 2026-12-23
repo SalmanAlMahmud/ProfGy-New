@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Newsreader } from "next/font/google";
 import "./globals.css";
+import { IntroLoader } from "@/components/ui/IntroLoader";
 import {
   siteUrl,
   seoConfig,
@@ -145,7 +146,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-
+        <IntroLoader />
         <SmoothScrollProvider>
           <ModalProvider>
             {/* Living ambient background canvas */}

@@ -2,10 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { siteConfig } from "@/content/site";
 import { useModal } from "@/components/modal/ModalProvider";
 import { Logo } from "@/components/ui/Logo";
-import { Reveal } from "@/components/ui/Reveal";
 
 const companyLinks = [
   { label: "Concept studies", href: "/case-studies" },
@@ -32,11 +32,17 @@ const socialIcons: Record<
   ),
 };
 
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
+
+const nameClass =
+  "block whitespace-nowrap bg-gradient-to-b from-[#f4f1fa]/90 via-primary-light/60 to-primary/20 bg-clip-text text-center font-extrabold leading-none tracking-[-0.05em] text-transparent";
+
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center text-muted transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] rounded-sm"
+      className={`inline-flex min-h-11 items-center text-muted transition-colors hover:text-white md:min-h-8 ${focusRing}`}
     >
       {children}
     </Link>
@@ -45,97 +51,116 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 
 export function Footer() {
   const { openModal } = useModal();
+  const heading = "text-xs font-semibold uppercase tracking-[0.18em] text-ink";
 
   return (
-    <footer className="relative overflow-hidden pb-10 pt-6 text-[0.95rem] text-muted">
+    <footer className="relative overflow-hidden pt-6 text-[0.95rem] text-muted">
       <div
-        className="absolute left-1/2 top-0 h-px w-[min(1100px,88%)] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary-light/45 to-transparent shadow-[0_0_22px_2px_rgba(116,37,224,0.28)]"
+        className="absolute left-1/2 top-0 h-px w-[min(1100px,88%)] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary-light/45 to-transparent"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1180px] px-6">
-        <Reveal>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 md:grid-cols-12 md:gap-y-12">
-            <div className="md:col-span-12 lg:col-span-5">
-              <Link
-                href="/"
-                className="group inline-flex min-h-11 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <Logo height={28} />
-              </Link>
-              <p className="mt-2 max-w-sm text-muted">{siteConfig.tagline}</p>
-
-              <nav aria-label="Social profiles" className="mt-5 flex flex-wrap items-center gap-2.5">
-                {siteConfig.socialLinks.map((item) => (
-                  <a
-                    key={item.platform}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`ProfGy on ${item.platform} (opens in a new tab)`}
-                    className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-muted transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:border-primary focus-visible:bg-primary focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
-                      {socialIcons[item.platform]}
-                    </svg>
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-6 md:contents">
-              <nav aria-label="Footer Primary" className="min-w-0 md:col-span-3 lg:col-span-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">Explore</p>
-                <ul className="mt-4 flex flex-col items-start gap-1.5">
-                  {siteConfig.navigation.map((item) => (
-                    <li key={item.href}>
-                      <FooterLink href={item.href}>{item.label}</FooterLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-
-              <nav aria-label="Company" className="min-w-0 md:col-span-3 lg:col-span-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">Company</p>
-                <ul className="mt-4 flex flex-col items-start gap-1.5">
-                  {companyLinks.map((item) => (
-                    <li key={item.href}>
-                      <FooterLink href={item.href}>{item.label}</FooterLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-
-            <div className="md:col-span-6 lg:col-span-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">Get in touch</p>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="mt-4 inline-flex min-h-11 items-center break-all text-sm text-muted transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] rounded-sm"
-              >
-                {siteConfig.email}
-              </a>
-              <button
-                type="button"
-                onClick={(e) => openModal("footer", e.currentTarget.getBoundingClientRect())}
-                data-cursor="cta"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-btn border border-primary/40 bg-primary/10 px-5 py-2.5 font-semibold text-primary-light transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
-              >
-                <span>Request a call</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+        className="mx-auto max-w-[1180px] px-6"
+      >
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 pt-6 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-12 lg:col-span-5">
+            <Link href="/" className={`group inline-flex min-h-11 items-center ${focusRing}`}>
+              <Logo height={28} />
+            </Link>
+            <p className="mt-1 max-w-sm">{siteConfig.tagline}</p>
+            <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-2.5">
+              {siteConfig.socialLinks.map((item) => (
+                <a
+                  key={item.platform}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`ProfGy on ${item.platform} (opens in a new tab)`}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
+                    {socialIcons[item.platform]}
+                  </svg>
+                </a>
+              ))}
+            </nav>
           </div>
-        </Reveal>
 
-        <div className="relative mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/8 pt-6 text-center text-[0.82rem] text-muted/80 sm:flex-row sm:text-left">
+          <nav aria-label="Footer Primary" className="min-w-0 md:col-span-4 lg:col-span-2">
+            <p className={heading}>Explore</p>
+            <ul className="mt-3 flex flex-col items-start">
+              {siteConfig.navigation.map((item) => (
+                <li key={item.href}>
+                  <FooterLink href={item.href}>{item.label}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Company" className="min-w-0 md:col-span-4 lg:col-span-2">
+            <p className={heading}>Company</p>
+            <ul className="mt-3 flex flex-col items-start">
+              {companyLinks.map((item) => (
+                <li key={item.href}>
+                  <FooterLink href={item.href}>{item.label}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="col-span-2 md:col-span-4 lg:col-span-3">
+            <p className={heading}>Get in touch</p>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className={`mt-3 inline-flex min-h-11 items-center break-all text-sm transition-colors hover:text-white md:min-h-8 ${focusRing}`}
+            >
+              {siteConfig.email}
+            </a>
+            <button
+              type="button"
+              onClick={(e) => openModal("footer", e.currentTarget.getBoundingClientRect())}
+              data-cursor="cta"
+              className="mt-3 flex min-h-11 items-center gap-2 rounded-btn border border-primary/40 bg-primary/10 px-5 py-2.5 font-semibold text-primary-light transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span>Request a call</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-1 border-t border-white/10 pt-3 text-center text-[0.82rem] text-muted/80 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} ProfGy. All rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-6">
             <FooterLink href="/privacy">Privacy</FooterLink>
             <FooterLink href="/#top">Back to top</FooterLink>
           </div>
         </div>
-      </div>
+      </motion.div>
+
+      {/* Big brand name: sized by screen width and height, lower quarter cut off */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none relative mt-3 h-[0.66em] select-none overflow-hidden text-[31vw]"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
+      >
+        <span className={`${nameClass} -mt-[0.08em] [mask-image:linear-gradient(to_bottom,#000_50%,transparent_66%)]`}>
+          ProfGy
+        </span>
+        {/* Blurred copy that shows only along the bottom */}
+        <span
+          className={`${nameClass} absolute inset-x-0 -top-[0.08em] blur-[10px] [mask-image:linear-gradient(to_bottom,transparent_45%,#000_65%)]`}
+        >
+          ProfGy
+        </span>
+      </motion.div>
     </footer>
   );
 }
