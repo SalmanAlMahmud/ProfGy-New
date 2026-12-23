@@ -1,0 +1,13 @@
+.card {
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(var(--p) / 0.2), transparent 70%) padding-box,
+    linear-gradient(rgb(var(--card) / 0.92), rgb(var(--card) / 0.92)) padding-box,
+    linear-gradient(165deg, rgb(var(--pl) / 0.45), rgba(255, 255, 255, 0.1) 40%, rgb(var(--p) / 0.3)) border-box;
+  transition: box-shadow 0.5s ease;
+}
+
+.reached {
+  box-shadow: 0 24px 60px -30px rgb(var(--p) / 0.75);
+}

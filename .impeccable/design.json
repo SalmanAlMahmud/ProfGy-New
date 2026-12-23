@@ -1,0 +1,126 @@
+﻿{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-08T00:00:00Z",
+  "title": "Design System: ProfGy",
+  "extensions": {
+    "colorMeta": {
+      "studio-violet": { "role": "primary", "displayName": "Studio Violet", "canonical": "#7425E0", "tonalRamp": ["#1A0636", "#2E0C5C", "#451482", "#5B1DB3", "#7425E0", "#9560E8", "#B48CF0", "#E3D6FA"] },
+      "studio-violet-deep": { "role": "primary-deep", "displayName": "Studio Violet Deep", "canonical": "#5B1DB3", "tonalRamp": ["#12042A", "#240A4A", "#3A1270", "#4C1896", "#5B1DB3", "#7A45C9", "#A07DDD", "#D6C8F2"] },
+      "studio-violet-soft": { "role": "primary-soft", "displayName": "Studio Violet Soft", "canonical": "#B48CF0", "tonalRamp": ["#1F0F3A", "#3A1F63", "#5A3A8C", "#7A5AB5", "#9A78D8", "#B48CF0", "#D0B8F7", "#EFE8FC"] },
+      "night-ink": { "role": "neutral-bg", "displayName": "Night Ink", "canonical": "#050507", "tonalRamp": ["#050507", "#0B0A0F", "#14131A", "#1E1C26", "#2E2B38", "#5A5668", "#A29BB0", "#F4F1FA"] },
+      "night-surface": { "role": "neutral-surface", "displayName": "Night Surface", "canonical": "#0B0A0F", "tonalRamp": ["#050507", "#0B0A0F", "#121118", "#1B1922", "#2A2733", "#575362", "#A29BB0", "#F4F1FA"] },
+      "night-card": { "role": "neutral-card", "displayName": "Night Card", "canonical": "#0E0C14", "tonalRamp": ["#050507", "#0E0C14", "#16141D", "#1F1C28", "#2F2B3A", "#5C5868", "#A29BB0", "#F4F1FA"] },
+      "night-soft": { "role": "neutral-soft", "displayName": "Night Soft", "canonical": "#1B1428", "tonalRamp": ["#08060D", "#110D1A", "#1B1428", "#2A203D", "#3D3158", "#6A5A86", "#AFA3C4", "#EEEAF5"] },
+      "paper-mist": { "role": "neutral-text", "displayName": "Paper Mist", "canonical": "#F4F1FA", "tonalRamp": ["#1A1820", "#2D2A35", "#45424F", "#666271", "#8A8696", "#B5B1C0", "#D8D5E0", "#F4F1FA"] },
+      "quiet-mist": { "role": "neutral-muted", "displayName": "Quiet Mist", "canonical": "#A29BB0", "tonalRamp": ["#141318", "#25232C", "#3A3744", "#555260", "#706C7D", "#8B8798", "#A29BB0", "#D6D2DE"] },
+      "pure-white": { "role": "neutral-white", "displayName": "Pure White", "canonical": "#FFFFFF", "tonalRamp": ["#1A1A1A", "#333333", "#4D4D4D", "#666666", "#999999", "#CCCCCC", "#EBEBEB", "#FFFFFF"] },
+      "line-glass": { "role": "neutral-line", "displayName": "Glass Line", "canonical": "rgba(255,255,255,0.14)", "tonalRamp": ["rgba(255,255,255,0.02)", "rgba(255,255,255,0.04)", "rgba(255,255,255,0.07)", "rgba(255,255,255,0.10)", "rgba(255,255,255,0.14)", "rgba(255,255,255,0.20)", "rgba(255,255,255,0.35)", "rgba(255,255,255,0.60)"] }
+    },
+    "typographyMeta": {
+      "display-h1": { "displayName": "Display H1", "purpose": "The single page claim; hero headline only." },
+      "display-h2": { "displayName": "Display H2", "purpose": "Major section headlines with editorial scale." },
+      "editorial-h3": { "displayName": "Editorial H3", "purpose": "Supporting editorial statements and pull moments." },
+      "body": { "displayName": "Body", "purpose": "Readable paragraphs and general UI copy." },
+      "label": { "displayName": "Label / Meta", "purpose": "Eyebrows, tags, navigation metadata, and small uppercase cues." },
+      "accent-serif": { "displayName": "Accent Serif", "purpose": "Occasional editorial accent; never default UI/body." }
+    },
+    "shadows": [
+      { "name": "glass-inset", "value": "inset 0 1px 0 rgba(255,255,255,0.16)", "purpose": "Top-edge highlight for glass surfaces." },
+      { "name": "cta-glow", "value": "0 12px 24px -10px rgba(116, 37, 224, 0.6)", "purpose": "Primary CTA and logo hover lift/glow." },
+      { "name": "card-glow", "value": "0 30px 50px -28px rgba(116, 37, 224, 0.5)", "purpose": "Interactive card hover elevation." },
+      { "name": "modal-bloom", "value": "0 25px 80px rgba(0,0,0,0.75), 0 0 50px rgba(116,37,224,0.22)", "purpose": "Lead modal focus layer." },
+      { "name": "panel-lift", "value": "0 30px 70px -20px rgba(116,37,224,0.7)", "purpose": "Final CTA panel presence." }
+    ],
+    "motion": [
+      { "name": "ease-reveal", "value": "cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Default reveal and slide transitions." },
+      { "name": "ease-spring", "value": "cubic-bezier(0.3, 1.5, 0.5, 1)", "purpose": "Tactile button/magnetic spring response." },
+      { "name": "duration-fast", "value": "200ms", "purpose": "Micro-interactions and color shifts." },
+      { "name": "duration-base", "value": "350ms", "purpose": "Hovers, underlines, and UI state changes." },
+      { "name": "duration-reveal", "value": "850ms", "purpose": "Word reveals and entrance motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main CTA. White pill that fills with Studio Violet on hover; used for 'Let's Talk' / 'Build my brand'.",
+      "html": "<button class=\"ds-btn-primary\">Build my brand <svg class=\"ds-btn-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:12px;border:none;background:#FFFFFF;color:#050507;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:16px;font-weight:600;cursor:pointer;box-shadow:none;transition:transform 200ms cubic-bezier(0.3,1.5,0.5,1),box-shadow 200ms ease,color 200ms ease;}.ds-btn-primary::before{content:'';position:absolute;inset:0;background:#7425E0;transform:translateY(101%);transition:transform 350ms cubic-bezier(0.2,0.7,0.2,1);z-index:0;}.ds-btn-primary:hover{color:#FFFFFF;box-shadow:0 12px 24px -10px rgba(116,37,224,0.6);}.ds-btn-primary:hover::before{transform:translateY(0);}.ds-btn-primary:active{transform:scale(0.97);}.ds-btn-primary:focus-visible{outline:2px solid #7425E0;outline-offset:3px;}.ds-btn-primary>*{position:relative;z-index:1;}.ds-btn-icon{width:18px;height:18px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary outline action used beside the primary CTA (e.g. 'Explore our work').",
+      "html": "<button class=\"ds-btn-secondary\">Explore our work</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:12px;border:2px solid #F4F1FA;background:transparent;color:#F4F1FA;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:16px;font-weight:600;cursor:pointer;transition:color 200ms ease,border-color 200ms ease,transform 200ms ease;}.ds-btn-secondary:hover{border-color:#7425E0;color:#FFFFFF;}.ds-btn-secondary:active{transform:scale(0.97);}.ds-btn-secondary:focus-visible{outline:2px solid #7425E0;outline-offset:3px;}"
+    },
+    {
+      "name": "Glass Nav",
+      "kind": "nav",
+      "refersTo": "nav-glass",
+      "description": "Floating frosted header bar with brand mark, links, and a small CTA.",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-nav-brand\"><span class=\"ds-nav-dot\"></span><span class=\"ds-nav-name\">ProfGy</span></div><div class=\"ds-nav-links\"><a class=\"ds-nav-link is-active\" href=\"#\">Who it's for</a><a class=\"ds-nav-link\" href=\"#\">What we do</a><a class=\"ds-nav-link\" href=\"#\">Work</a></div><button class=\"ds-nav-cta\">Let’s Talk</button></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 20px;border-radius:18px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);color:#F4F1FA;font-family:'Bricolage Grotesque',system-ui,sans-serif;}.ds-nav-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.35rem;letter-spacing:-0.04em;}.ds-nav-dot{width:28px;height:28px;border-radius:999px;background:radial-gradient(circle at 35% 35%,#B48CF0,#7425E0 60%,#1B1428);border:1px solid rgba(255,255,255,0.2);}.ds-nav-links{display:flex;gap:24px;}.ds-nav-link{position:relative;color:rgba(244,241,250,0.8);text-decoration:none;font-size:0.95rem;font-weight:600;padding:8px 0;}.ds-nav-link::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:#7425E0;transform:scaleX(0);transform-origin:right;transition:transform 350ms cubic-bezier(0.2,0.7,0.2,1);}.ds-nav-link:hover,.ds-nav-link.is-active{color:#FFFFFF;}.ds-nav-link:hover::after,.ds-nav-link.is-active::after{transform:scaleX(1);transform-origin:left;}.ds-nav-cta{padding:10px 20px;border-radius:12px;border:none;background:#FFFFFF;color:#050507;font-weight:600;font-size:14px;cursor:pointer;}"
+    },
+    {
+      "name": "Glass Service Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Interactive service card with glass surface, icon tile, and violet hover glow.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"3.2\"/><path d=\"M5 19c0-3.2 2.8-5.5 7-5.5s7 2.3 7 5.5\"/></svg></div><h3 class=\"ds-card-title\">Personal brand strategy</h3><p class=\"ds-card-body\">Positioning, messaging, and a content plan built around real expertise.</p></article>",
+      "css": ".ds-card{position:relative;overflow:hidden;padding:30px;min-height:220px;border-radius:22px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);box-shadow:inset 0 1px 0 rgba(255,255,255,0.16);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#F4F1FA;font-family:'Bricolage Grotesque',system-ui,sans-serif;transition:transform 350ms cubic-bezier(0.2,0.7,0.2,1),box-shadow 350ms ease;}.ds-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 30px 50px -28px rgba(116,37,224,0.5), inset 0 1px 0 rgba(255,255,255,0.16);}.ds-card-icon{width:64px;height:64px;border-radius:20px;background:#050507;color:#7425E0;display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:background-color 350ms ease,color 350ms ease,transform 350ms ease;}.ds-card:hover .ds-card-icon{background:#7425E0;color:#FFFFFF;transform:rotate(-8deg) scale(1.05);}.ds-card-icon svg{width:32px;height:32px;}.ds-card-title{margin:0 0 10px;font-size:1.35rem;line-height:1.2;letter-spacing:-0.02em;font-weight:600;color:#F4F1FA;}.ds-card-body{margin:0;font-size:0.98rem;line-height:1.7;color:#A29BB0;}"
+    },
+    {
+      "name": "Lead Form Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Trustworthy lead-capture field used in the modal form.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your Name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Your Name\" /></label>",
+      "css": ".ds-field{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;}.ds-field-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,1,0);white-space:nowrap;border:0;}.ds-input{width:100%;height:56px;padding:0 20px;border-radius:16px;border:1px solid transparent;background:#FFFFFF;color:#171717;font-size:16px;font-weight:500;outline:none;transition:border-color 200ms ease,box-shadow 200ms ease;box-sizing:border-box;}.ds-input::placeholder{color:#737373;}.ds-input:hover{border-color:#D8D5E0;}.ds-input:focus{border-color:#7425E0;box-shadow:0 0 0 4px rgba(116,37,224,0.25);}"
+    },
+    {
+      "name": "Concept Tag",
+      "kind": "chip",
+      "refersTo": "card-glass",
+      "description": "Small metadata pill for concept labels and context tags.",
+      "html": "<span class=\"ds-chip\">Concept work</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(36,32,43,0.9);border:1px solid rgba(255,255,255,0.10);color:#FFFFFF;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.02em;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Authority Atelier",
+    "overview": "ProfGy is a tailored studio for real expertise: dark, composed, and quietly luminous, where a professional's substance is cut into a clear public presence. The interface should feel like a well-lit atelier at night - deliberate craft, premium materials, and calm confidence rather than marketing noise. Every screen earns trust by giving ideas room, making hierarchy unmistakable, and letting one violet signal guide attention.\n\nThe system favors layered glass over heavy blocks, editorial scale over decorative clutter, and measured motion over spectacle. It is built for independent professionals (lawyers, doctors, engineers, entrepreneurs, consultants) who need authority without hype; the work should feel human, credible, and considered. Visual rejections: loud SaaS-gradient marketing, gimmicky 3D, neon gamer energy, generic agency-template layouts, and any treatment that makes expertise feel salesy or cheap.",
+    "keyCharacteristics": [
+      "Composed authority: Large editorial type, generous spacing, and a single decisive focal point per section.",
+      "Layered glass on night: Frosted translucent surfaces, soft inset highlights, and violet glow resting on deep ink backgrounds.",
+      "Human craft, not hype: Organic touches (mascot, soft drift, tactile hover) support trust and never compete with the message.",
+      "Signal, not noise: Studio Violet is used sparingly as the action/meaning accent; most of the UI breathes in ink, mist, and glass."
+    ],
+    "rules": [
+      { "name": "The One-Signal Rule", "body": "Studio Violet is the only loud color. If a second accent appears (e.g., a case-study tint), it must stay muted, contextual, and never compete with the primary action.", "section": "colors" },
+      { "name": "The Legible Night Rule", "body": "Text on Night Ink uses Paper Mist for primary reading and Quiet Mist for secondary; decorative violet text is reserved for short accents, never long body copy.", "section": "colors" },
+      { "name": "The Frost, Not Fog Rule", "body": "Blur and translucency clarify layer hierarchy; content behind glass must never become muddy or reduce text contrast below readable levels.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do anchor each section with one clear Display headline and a short supporting line in Quiet Mist (`#A29BB0`) at a comfortable reading width (max ~30-42em).",
+      "Do use Studio Violet (`#7425E0`) for primary actions, focus, and key signals; keep the rest of the UI in Night Ink/Paper Mist/Glass.",
+      "Do build depth with layered glass tokens (rgba(255,255,255,0.06-0.07) + `rgba(255,255,255,0.14)` border + inset highlight + 18-20px blur) before adding shadow.",
+      "Do keep motion measured (200-850ms, reveal/spring easings) and honor `prefers-reduced-motion` by disabling transforms/animations.",
+      "Do preserve the \"organic, no fake proof\" trust posture - concept work must remain labeled, and copy must stay specific and credible."
+    ],
+    "donts": [
+      "Don't introduce loud multi-color gradients, neon palettes, or gamer/glossy 3D effects; the brand is a calm night atelier, not a hype reel.",
+      "Don't use Studio Violet for long body paragraphs or large low-contrast text blocks; it fails the quiet, legible-night character.",
+      "Don't flatten the system into generic gray SaaS cards or over-decorate it with ornamental borders; keep glass, spacing, and type doing the work.",
+      "Don't crowd sections with dense grids or more than one primary CTA per view; premium authority needs breathing room.",
+      "Don't invent testimonials, metrics, logos, or claims not supported by real evidence."
+    ]
+  }
+}

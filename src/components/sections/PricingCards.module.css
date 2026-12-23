@@ -1,0 +1,18 @@
+/* Card surface: brand-purple light from the top, gradient hairline border. */
+.card {
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgb(var(--p) / 0.16), transparent 70%) padding-box,
+    linear-gradient(rgb(var(--card) / 0.92), rgb(var(--card) / 0.92)) padding-box,
+    linear-gradient(165deg, rgb(var(--pl) / 0.55), rgba(255, 255, 255, 0.1) 40%, rgb(var(--p) / 0.35)) border-box;
+  box-shadow: 0 24px 60px -36px rgb(var(--p) / 0.55);
+}
+
+.featured {
+  background:
+    radial-gradient(130% 65% at 50% 0%, rgb(var(--p) / 0.42), transparent 72%) padding-box,
+    linear-gradient(rgb(var(--card) / 0.94), rgb(var(--card) / 0.94)) padding-box,
+    linear-gradient(165deg, rgb(var(--pl)), rgb(var(--p) / 0.55) 45%, rgba(255, 74, 0, 0.06)) border-box;
+  box-shadow: 0 30px 80px -30px rgb(var(--p) / 0.75);
+}
