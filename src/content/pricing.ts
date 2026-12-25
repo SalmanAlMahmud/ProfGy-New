@@ -48,8 +48,7 @@ export const pricingContent: PricingContent = {
       price: "$2,800",
       offerPrice: SHOW_OFFER ? "$2,100" : undefined,
       unit: "/90 days",
-      offerNote: SHOW_OFFER ? "First 6 months, then $1,000/month" : undefined,
-
+      
       tagline: "Build your personal brand from the ground up.",
       features: [
         "Personal brand strategy & positioning",
