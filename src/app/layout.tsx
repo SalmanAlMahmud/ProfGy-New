@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     "content architecture for consultants",
   ],
   alternates: {
-    canonical: "./",
+    canonical: siteUrl,
   },
   robots: {
     index: true,

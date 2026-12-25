@@ -45,8 +45,8 @@ export const pricingContent: PricingContent = {
     {
       id: "starter",
       label: "Foundation",
-      price: "$3,600",
-      offerPrice: SHOW_OFFER ? "$2,700" : undefined,
+      price: "$2,800",
+      offerPrice: SHOW_OFFER ? "$2,100" : undefined,
       unit: "/90 days",
       tagline: "Build your personal brand from the ground up.",
       features: [
