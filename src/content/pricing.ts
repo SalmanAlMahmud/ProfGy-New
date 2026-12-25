@@ -68,8 +68,8 @@ export const pricingContent: PricingContent = {
     {
       id: "growth",
       label: "Ongoing",
-      price: "$1,500",
-      offerPrice: SHOW_OFFER ? "$1,125" : undefined,
+      price: "$1,000",
+      offerPrice: SHOW_OFFER ? "$750" : undefined,
       offerNote: SHOW_OFFER ? "First 6 months, then $1,500/month" : undefined,
       unit: "/month",
       featured: true,
