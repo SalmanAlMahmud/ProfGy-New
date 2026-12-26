@@ -24,10 +24,7 @@ export const workContent = {
       type: "video",
       tag: "Concept work",
       youtubeId: "uVQx18jjp5s",
-      mockup: {
-        title: "Three questions to ask before you hire a lawyer",
-        meta: "Talking-head video",
-      },
+      mockup: {},
       overlay: {
         title: "Talking-head videos",
         description:
@@ -41,35 +38,35 @@ export const workContent = {
     },
     {
       id: "doctor-brand",
-      type: "carousel",
+      type: "video",
       tag: "Concept work",
-      mockup: {
-        slides: [
-          "Questions for your next checkup",
-          "Read the label, not the claim",
-          "Myth or habit?",
-        ],
-      },
+      youtubeId: "X1Hk3eXbRvA",
+      mockup: {},
       overlay: {
-        title: "A doctor’s educational content",
-        description: "Carousels that explain health topics clearly and point to a professional for advice.",
+        title: "Real estate tips videos",
+        description:
+          "Short, practical tips that help buyers and sellers and show that you know your market.",
         deliverables: [
-          "Educational carousel series",
-          "Reusable slide templates",
+          "Topic research and scripts",
+          "Short-form video editing",
+          "Captions and on-screen text",
         ],
       },
     },
     {
       id: "entrepreneur-brand",
-      type: "profile",
+      type: "video",
       tag: "Concept work",
+      youtubeId: "sLpsYOX4H_s",
       mockup: {},
       overlay: {
-        title: "An entrepreneur’s presence",
-        description: "A profile, story, and content grid that tell one consistent founder story.",
+        title: "Brand promotion videos",
+        description:
+          "Short, polished edits that show what your brand does and why it matters.",
         deliverables: [
-          "Profile and bio rewrite",
-          "Founder story series",
+          "Promotional video editing",
+          "Motion graphics and captions",
+          "Sound design and color",
         ],
       },
     },
