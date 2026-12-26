@@ -84,7 +84,7 @@ export function WorkGrid() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
       {workContent.projects.map((project: WorkItem, idx: number) => {
         const isMiddle = idx === 1;
         const isTouchActive = activeTouchCard === project.id;
@@ -167,6 +167,7 @@ function WorkCard({
         "group relative overflow-hidden rounded-card aspect-[3/4] sm:aspect-[3/4.2] cursor-pointer select-none",
         "border border-white/16 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-[18px]",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                project.id === "legal-brand" && "bg-primary/[0.14]",
         project.id === "lawyer-brand" && "bg-primary/[0.14]",
         project.id === "doctor-brand" && "bg-[#2f7a5f]/[0.18]",
         project.id === "entrepreneur-brand" && "bg-[#f2b84b]/[0.12]",

@@ -70,5 +70,22 @@ export const workContent = {
         ],
       },
     },
+        {
+      id: "legal-brand",
+      type: "video",
+      tag: "Concept work",
+      youtubeId: "jVSJYVsmYV4",
+      mockup: {},
+      overlay: {
+        title: "Videos for lawyers",
+        description:
+          "Plain-language explainers that make legal topics easier to understand.",
+        deliverables: [
+          "Topic research and scripts",
+          "Short-form video editing",
+          "Captions and on-screen text",
+        ],
+      },
+    },
   ] as WorkItem[],
 };
