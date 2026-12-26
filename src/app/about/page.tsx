@@ -19,7 +19,7 @@ type Person = { name: string; role: string; photo: string; bio: string };
 const ceo: Person = {
   name: "Tasdidul Hoque Chowdhury",
   role: "Founder & Chief Executive Officer (CEO)",
-  photo: "/images/tasdid.png",
+  photo: "/images/tasdid.jpeg",
   bio: "Leads ProfGy’s direction and brand strategy, and works with clients on what they want to be known for.",
 };
 
