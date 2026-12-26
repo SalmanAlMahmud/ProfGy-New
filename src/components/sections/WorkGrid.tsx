@@ -6,6 +6,44 @@ import { workContent, type WorkItem } from "@/content/work";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getIsLiteMode, subscribeMotionBudget } from "@/lib/motionBudget";
 
+function YouTubeVideo({ id, title }: { id: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+
+  if (playing) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        className="absolute inset-0 z-30 h-full w-full bg-black"
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={`Play video: ${title}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        setPlaying(true);
+      }}
+      onKeyDown={(e) => e.stopPropagation()}
+      className="absolute inset-0 z-10"
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        alt=""
+        loading="lazy"
+        className="h-full w-full object-cover"
+      />
+      <span className="absolute left-1/2 top-[38%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-xl text-white shadow-glow">
+        ▶
+      </span>
+    </button>
+  );
+}
 export function WorkGrid() {
   const prefersReduced = useReducedMotion();
   const [isLite, setIsLite] = useState(false);
@@ -158,7 +196,9 @@ function WorkCard({
       <span className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full text-xs font-semibold bg-[#24202B]/90 text-white tracking-wide border border-white/10">
         {project.tag}
       </span>
-
+      {project.youtubeId && (
+        <YouTubeVideo id={project.youtubeId} title={project.overlay.title} />
+      )}
       {/* Dynamic Mockup Canvas */}
       <div
         className={clsx(

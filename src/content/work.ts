@@ -2,6 +2,7 @@ export interface WorkItem {
   id: string;
   type: "video" | "carousel" | "profile";
   tag: string;
+    youtubeId?: string;
   mockup: {
     title?: string;
     meta?: string;
@@ -22,6 +23,7 @@ export const workContent = {
       id: "lawyer-brand",
       type: "video",
       tag: "Concept work",
+            youtubeId: "uVQx18jjp5s",
       mockup: {
         title: "Three questions to ask before you hire a lawyer",
         meta: "Short-form video · 0:45",
