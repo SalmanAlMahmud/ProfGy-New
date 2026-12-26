@@ -19,7 +19,7 @@ type Person = { name: string; role: string; photo: string; bio: string };
 const ceo: Person = {
   name: "Tasdidul Hoque Chowdhury",
   role: "Founder & Chief Executive Officer (CEO)",
-  photo: "/images/profgy-founder.png",
+  photo: "/images/tasdidul.jpg",
   bio: "Leads ProfGy’s direction and brand strategy, and works with clients on what they want to be known for.",
 };
 
@@ -27,13 +27,13 @@ const coFounders: Person[] = [
   {
     name: "Salman Al Mahmud",
     role: "Co-Founder & Head of Operations",
-    photo: "", // "/images/salman.jpg"
+    photo: "/images/salman.jpg",
     bio: "Keeps projects organised and delivery on schedule.",
   },
   {
     name: "Tahsin Shikder",
     role: "Co-Founder & Head of AI & Automation",
-    photo: "", // "/images/tahsin.jpg"
+    photo: "/images/tahsin.jpg",
     bio: "Builds the tools and automated workflows behind our work.",
   },
 ];
