@@ -53,7 +53,7 @@ export default function CaseStudiesPage() {
           Four videos, and the thinking behind them.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          These are concept projects we use to show how we work. They aren’t client work, and we
+          These are concept projects we use to show how we work. We
           don’t claim any results for them.
         </p>
       </header>
