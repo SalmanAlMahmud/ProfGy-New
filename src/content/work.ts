@@ -2,7 +2,7 @@ export interface WorkItem {
   id: string;
   type: "video" | "carousel" | "profile";
   tag: string;
-    youtubeId?: string;
+  youtubeId?: string;
   mockup: {
     title?: string;
     meta?: string;
@@ -23,17 +23,19 @@ export const workContent = {
       id: "lawyer-brand",
       type: "video",
       tag: "Concept work",
-            youtubeId: "uVQx18jjp5s",
+      youtubeId: "uVQx18jjp5s",
       mockup: {
         title: "Three questions to ask before you hire a lawyer",
-        meta: "Short-form video · 0:45",
+        meta: "Talking-head video",
       },
       overlay: {
-        title: "A lawyer’s personal brand",
-        description: "Plain-language explainers that make legal topics feel approachable.",
+        title: "Talking-head videos",
+        description:
+          "Speak straight to the camera and explain what you know in plain language, so people get to know you before they call.",
         deliverables: [
-          "Weekly short-form videos",
-          "Consistent on-screen style",
+          "Hook and script writing",
+          "Recording guidance",
+          "Editing with captions",
         ],
       },
     },
