@@ -36,7 +36,7 @@ function YouTubeVideo({ id, title }: { id: string; title: string }) {
         src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
         alt=""
         loading="lazy"
-        className="h-full w-full object-cover"
+               className="h-full w-full scale-[1.35] object-cover"
       />
       <span className="absolute left-1/2 top-[38%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-xl text-white shadow-glow">
         ▶
