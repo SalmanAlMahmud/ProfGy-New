@@ -1,142 +1,126 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import clsx from "clsx";
 import { workContent } from "@/content/work";
 import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LeadCtaButton } from "@/components/modal/LeadCtaButton";
+import { ConceptVideo } from "./ConceptVideo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Concept Studies & Concept Work",
+  title: "Concept Work",
   description:
-    "Explore concept studies and brand positioning concepts created for specialists across cardiology, commercial litigation, and distributed systems engineering.",
+    "Watch ProfGy concept videos: talking head, real estate tips, brand promotion and legal explainers, with the thinking behind each one.",
   path: "/case-studies",
 });
+
+// Protita video-r golpo. Key holo work.ts er id.
+const notes: Record<string, { problem: string; approach: string }> = {
+  "lawyer-brand": {
+    problem: "You explain things well in person, then freeze or sound stiff on camera.",
+    approach: "One idea per video, a simple script and an edit that keeps your own way of speaking.",
+  },
+  "doctor-brand": {
+    problem: "Buyers and sellers have the same questions again and again.",
+    approach: "Answer one question at a time, briefly, with the key words on screen.",
+  },
+  "entrepreneur-brand": {
+    problem: "People see your brand but can’t quickly tell what you offer.",
+    approach: "Show it early, cut what doesn’t help and let motion and sound guide the eye.",
+  },
+  "legal-brand": {
+    problem: "Legal language puts people off before they reach the useful part.",
+    approach: "Start with the question a client would ask, then answer it in everyday words.",
+  },
+};
 
 export default function CaseStudiesPage() {
   const breadcrumbs = [
     { name: "Home", url: "/" },
-    { name: "Concept studies", url: "/case-studies" },
+    { name: "Concept work", url: "/case-studies" },
   ];
 
   return (
-    <main className="min-h-screen pt-32 pb-24 px-6 sm:px-8 max-w-5xl mx-auto">
+    <main className="mx-auto min-h-screen max-w-[1040px] px-6 pb-24 pt-32">
       <JsonLd data={getBreadcrumbSchema(breadcrumbs)} />
 
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumbs" className="mb-8">
-        <ol className="flex items-center gap-2 text-xs text-muted">
-          <li>
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-white font-medium">Concept studies</li>
-        </ol>
-      </nav>
+      <Link href="/#work" className="text-sm text-muted transition-colors hover:text-white">
+        ← Back
+      </Link>
 
-      {/* Header */}
-      <header className="mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-xs font-semibold text-purple-300 mb-3">
-          <span>CONCEPT WORK</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
-          Ideas transformed into authority personal brands.
+      <header className="mt-8 border-b border-white/10 pb-12">
+        <h1 className="max-w-[14ch] text-4xl font-medium leading-[1.02] tracking-[-0.04em] text-ink sm:text-6xl">
+          Four videos, and the thinking behind them.
         </h1>
-        <p className="text-muted text-base sm:text-lg max-w-2xl leading-relaxed">
-          Detailed concept showcases and editorial execution frameworks. Every transformation
-          illustrates how we take deep, nuanced professional knowledge and turn it into
-          algorithm-first thought leadership.
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          These are concept projects we use to show how we work. They aren’t client work, and we
+          don’t claim any results for them.
         </p>
-
-        {/* Concept Work Mandatory Disclosure */}
-        <div className="mt-6 p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-muted leading-relaxed">
-          <strong className="text-white">Concept Work Transparency Note:</strong> These case
-          studies represent architectural prototypes and creative concepts developed by ProfGy. Client
-          identities and metrics are illustrative frameworks to demonstrate narrative strategy,
-          visual design, and distribution methodology.
-        </div>
       </header>
 
-      {/* Case Study Cards */}
-      <section aria-labelledby="showcase-heading" className="space-y-12">
-        <h2 id="showcase-heading" className="sr-only">
-          Showcase Projects
-        </h2>
+      <div>
+        {workContent.projects.map((project, index) => {
+          const note = notes[project.id];
+          const { title, description, deliverables } = project.overlay;
 
-        {workContent.projects.map((project, index) => (
-          <article
-            key={project.id}
-            className="glass p-8 sm:p-10 rounded-card border border-white/10 hover:border-primary/40 transition-all duration-300"
-          >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-6">
-              <div>
-                <span className="text-xs font-bold text-primary-light tracking-wider uppercase">
-                  Concept Study 0{index + 1} · {project.type}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1 tracking-tight">
-                  {project.overlay.title}
-                </h3>
-              </div>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-xs text-muted font-medium w-fit">
-                {project.tag}
-              </span>
-            </div>
-
-            <div className="space-y-4 text-muted text-sm sm:text-base leading-relaxed">
-              <p>
-                <strong className="text-white font-semibold">The Strategic Challenge:</strong>{" "}
-                Converting technical jargon and academic depth into compelling, audience-appropriate
-                insights that appeal to institutional decision-makers without compromising rigor.
-              </p>
-              <p>
-                <strong className="text-white font-semibold">The Organic Solution:</strong>{" "}
-                {project.overlay.description}
-              </p>
-              <div className="pt-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-white block mb-2">
-                  Key Deliverables:
-                </span>
-                <ul className="list-disc pl-5 space-y-1 text-xs text-muted">
-                  {project.overlay.deliverables.map((item, dIdx) => (
-                    <li key={dIdx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3 text-xs text-muted">
-                <span>Format: {project.mockup.title || project.type}</span>
-                <span>·</span>
-                <span>Strategy: Organic Thought Leadership</span>
-              </div>
-              <LeadCtaButton
-                source={`case-studies:${project.id}`}
-                className="text-xs font-semibold text-primary-light hover:text-white transition-colors cursor-pointer text-left"
+          return (
+            <article
+              key={project.id}
+              className="grid items-center gap-8 border-b border-white/10 py-14 md:grid-cols-2 md:gap-16 md:py-20"
+            >
+              <div
+                className={clsx("mx-auto w-full max-w-[300px]", index % 2 === 1 && "md:order-last")}
               >
-                Discuss a similar strategy for your field →
-              </LeadCtaButton>
-            </div>
-          </article>
-        ))}
-      </section>
+                {project.youtubeId && <ConceptVideo id={project.youtubeId} title={title} />}
+              </div>
 
-      {/* Bottom CTA Card */}
-      <div className="glass-card p-8 sm:p-10 rounded-card text-center border border-primary/30 mt-16">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-          See your own expertise packaged this way.
+              <div>
+                <h2 className="text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+                  {title}
+                </h2>
+                <p className="mt-3 text-lg leading-relaxed text-ink/80">{description}</p>
+
+                {note && (
+                  <dl className="mt-8 space-y-5">
+                    <div>
+                      <dt className="text-sm font-semibold text-primary-light">The problem</dt>
+                      <dd className="mt-1 leading-relaxed text-muted">{note.problem}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-semibold text-primary-light">Our approach</dt>
+                      <dd className="mt-1 leading-relaxed text-muted">{note.approach}</dd>
+                    </div>
+                  </dl>
+                )}
+
+                <p className="mt-8 text-sm text-ink/70">{deliverables.join("  ·  ")}</p>
+
+                <LeadCtaButton
+                  source={`case-studies:${project.id}`}
+                  className="mt-6 cursor-pointer text-left text-sm font-semibold text-white underline decoration-primary decoration-2 underline-offset-8 transition-colors hover:text-primary-light"
+                >
+                  Ask about a video like this
+                </LeadCtaButton>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <section className="pt-20 text-center">
+        <h2 className="text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+          Have something worth explaining?
         </h2>
-        <p className="text-muted text-sm sm:text-base max-w-xl mx-auto mt-2 mb-6">
-          Share your details and we’ll review your inquiry.
+        <p className="mx-auto mt-3 max-w-md text-muted">
+          Tell us what you do. We’ll talk about which kind of video fits.
         </p>
         <LeadCtaButton
           source="case-studies"
-          className="inline-flex items-center justify-center px-7 py-3.5 rounded-btn bg-white text-black font-semibold text-sm hover:bg-primary hover:text-white transition-colors shadow-glow cursor-pointer"
+          className="mt-7 inline-flex cursor-pointer items-center justify-center rounded-btn bg-white px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
         >
-          Request a call →
+          Book a discovery call
         </LeadCtaButton>
-      </div>
+      </section>
     </main>
   );
 }
