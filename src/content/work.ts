@@ -16,75 +16,55 @@ export interface WorkItem {
 }
 
 export const workContent = {
-  headline: "Ideas transformed into personal brands.",
-  note: "Concept work. These are demo projects made to show our approach. They are not real clients or results.",
+  headline: "A closer look at our approach.",
+  note: "These are concept projects, made to show how we work. They are not real clients or results.",
   projects: [
     {
       id: "lawyer-brand",
       type: "video",
-      tag: "Concept work",
+      tag: "Concept",
       youtubeId: "uVQx18jjp5s",
       mockup: {},
       overlay: {
-        title: "Talking-head videos",
-        description:
-          "Speak straight to the camera and explain what you know in plain language, so people get to know you before they call.",
-        deliverables: [
-          "Hook and script writing",
-          "Recording guidance",
-          "Editing with captions",
-        ],
+        title: "Talking head",
+        description: "Clear, natural videos that help people get to know you.",
+        deliverables: ["Script", "Guidance", "Captions"],
       },
     },
     {
       id: "doctor-brand",
       type: "video",
-      tag: "Concept work",
+      tag: "Concept",
       youtubeId: "X1Hk3eXbRvA",
       mockup: {},
       overlay: {
-        title: "Real estate tips videos",
-        description:
-          "Short, practical tips that help buyers and sellers and show that you know your market.",
-        deliverables: [
-          "Topic research and scripts",
-          "Short-form video editing",
-          "Captions and on-screen text",
-        ],
+        title: "Real estate tips",
+        description: "Short, practical advice for buyers and sellers.",
+        deliverables: ["Research", "Editing", "Captions"],
       },
     },
     {
       id: "entrepreneur-brand",
       type: "video",
-      tag: "Concept work",
+      tag: "Concept",
       youtubeId: "sLpsYOX4H_s",
       mockup: {},
       overlay: {
-        title: "Brand promotion videos",
-        description:
-          "Short, polished edits that show what your brand does and why it matters.",
-        deliverables: [
-          "Promotional video editing",
-          "Motion graphics and captions",
-          "Sound design and color",
-        ],
+        title: "Brand promotion",
+        description: "A polished edit that shows what your brand does.",
+        deliverables: ["Editing", "Motion", "Sound"],
       },
     },
-        {
+    {
       id: "legal-brand",
       type: "video",
-      tag: "Concept work",
+      tag: "Concept",
       youtubeId: "jVSJYVsmYV4",
       mockup: {},
       overlay: {
-        title: "Videos for lawyers",
-        description:
-          "Plain-language explainers that make legal topics easier to understand.",
-        deliverables: [
-          "Topic research and scripts",
-          "Short-form video editing",
-          "Captions and on-screen text",
-        ],
+        title: "Legal explainer",
+        description: "Legal topics explained in plain, simple language.",
+        deliverables: ["Research", "Script", "Editing"],
       },
     },
   ] as WorkItem[],
