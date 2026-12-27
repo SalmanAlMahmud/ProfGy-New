@@ -71,7 +71,6 @@ export const pricingContent: PricingContent = {
       label: "Ongoing",
       price: "$1,000",
       offerPrice: SHOW_OFFER ? "$750" : undefined,
-      offerNote: SHOW_OFFER ? "First 6 months, then $1,000/month" : undefined,
       unit: "/month",
       featured: true,
       tagline: "Stay consistent, keep growing, build lasting authority.",

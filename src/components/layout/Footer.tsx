@@ -31,7 +31,11 @@ const socialIcons: Record<
     <path d="M14.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.28-.1-2.43-.1-2.4 0-4.05 1.47-4.05 4.18v2.22H8.5V13h2.72v8z" />
   ),
 };
-
+const brandColors = {
+  LinkedIn: "bg-[#0A66C2]",
+  Facebook: "bg-[#1877F2]",
+  Instagram: "bg-[linear-gradient(45deg,#f58529,#dd2a7b_50%,#8134af_75%,#515bd4)]",
+};
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm";
 
@@ -81,7 +85,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`ProfGy on ${item.platform} (opens in a new tab)`}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                   className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${brandColors[item.platform]}`}
                 >
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
                     {socialIcons[item.platform]}

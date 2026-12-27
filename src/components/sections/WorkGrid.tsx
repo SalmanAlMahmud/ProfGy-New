@@ -32,7 +32,7 @@ function WorkCard({
             type="button"
             onClick={onPlay}
             aria-label={`Play video: ${title}`}
-            data-cursor="view"
+           
             className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-light"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

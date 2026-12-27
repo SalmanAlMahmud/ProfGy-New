@@ -336,7 +336,6 @@ export function LeadForm({
             required
             autoComplete="name"
             inputMode="text"
-            placeholder="e.g. Jane Doe"
             value={formData.name}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "lead-name-error" : undefined}
@@ -375,7 +374,6 @@ export function LeadForm({
             required
             autoComplete="email"
             inputMode="email"
-            placeholder="e.g. you@example.com"
             value={formData.email}
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "lead-email-error" : undefined}
@@ -414,7 +412,6 @@ export function LeadForm({
             required
             autoComplete="tel"
             inputMode="tel"
-            placeholder="+1 555 123 4567"
             value={formData.phone}
             aria-invalid={!!errors.phone}
             aria-describedby={
@@ -457,7 +454,6 @@ export function LeadForm({
             type="url"
             autoComplete="url"
             inputMode="url"
-            placeholder="e.g. https://linkedin.com/in/your-name"
             value={formData.social}
             aria-invalid={!!errors.social}
             aria-describedby={errors.social ? "lead-social-error" : undefined}
