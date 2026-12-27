@@ -18,6 +18,7 @@ import { IdleDirector } from "@/components/living/IdleDirector";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LeadModal } from "@/components/modal/LeadModal";
+import { Analytics } from "@vercel/analytics/next";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -173,6 +174,7 @@ export default function RootLayout({
             <LeadModal />
           </ModalProvider>
         </SmoothScrollProvider>
+        <Analytics />
       </body>
     </html>
   );
