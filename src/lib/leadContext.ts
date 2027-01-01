@@ -1,4 +1,4 @@
-import { pricingContent, type PricingPackage } from "@/content/pricing";
+import { pricingContent, localPackages, type PricingPackage } from "@/content/pricing";
 
 export interface LeadPricingDetails {
   planId: PricingPackage["id"];
@@ -7,21 +7,22 @@ export interface LeadPricingDetails {
 }
 
 /**
- * Resolve the selected International pricing plan encoded in a modal source.
- * Sources that are not pricing context return null.
+ * Resolve the selected pricing plan encoded in a modal source,
+ * e.g. "pricing:intl:growth" or "pricing:local:starter".
  */
 export function getPricingDetails(source: string): LeadPricingDetails | null {
-  const parts = source.split(":");
-  if (parts.length !== 3 || parts[0] !== "pricing" || parts[1] !== "intl") return null;
+  const [kind, market, planId, extra] = source.split(":");
+  if (kind !== "pricing" || extra !== undefined) return null;
+  if (market !== "intl" && market !== "local") return null;
 
-  const planId = parts[2];
-  const pkg = pricingContent.packages.find((item) => item.id === planId);
+  const packages = market === "local" ? localPackages : pricingContent.packages;
+  const pkg = packages.find((item) => item.id === planId);
   if (!pkg) return null;
 
   return {
     planId: pkg.id,
     planLabel: pkg.label,
-    pricingContext: `${pkg.label} plan · International pricing`,
+    pricingContext: `${pkg.label} plan · ${market === "local" ? "Bangladesh" : "International"} pricing`,
   };
 }
 

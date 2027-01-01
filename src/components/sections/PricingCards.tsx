@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
-import { pricingContent, type PricingPackage } from "@/content/pricing";
+import { pricingContent, localPackages, localTerms, type PricingPackage } from "@/content/pricing";
 import { Reveal } from "@/components/ui/Reveal";
 import { useModal } from "@/components/modal/ModalProvider";
 import styles from "./PricingCards.module.css";
@@ -94,18 +94,35 @@ function PricingCard({
 
 export function PricingCards() {
   const { openModal } = useModal();
-  const branding = pricingContent.packages.filter((p) => p.id !== "authority");
-  const editing = pricingContent.packages.find((p) => p.id === "authority");
+  const [market, setMarket] = useState<"intl" | "local">("intl");
+  const isLocal = market === "local";
+  const packages = isLocal ? localPackages : pricingContent.packages;
+  const terms = isLocal ? localTerms : pricingContent.campaignTerms;
+  const branding = packages.filter((p) => p.id !== "authority");
+  const editing = packages.find((p) => p.id === "authority");
 
   const open = (pkg: PricingPackage, target: HTMLElement) =>
-    openModal(`pricing:intl:${pkg.id}`, target.getBoundingClientRect());
+    openModal(`pricing:${market}:${pkg.id}`, target.getBoundingClientRect());
 
   return (
     <div>
       <Reveal delay={2} className="mt-4 flex justify-center">
-        <p className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-medium tracking-wide text-muted">
-          {pricingContent.label}
-        </p>
+        <div role="group" aria-label="Choose pricing region" className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1">
+          {([["intl", "International (USD)"], ["local", "Bangladesh (BDT)"]] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={market === value}
+              onClick={() => setMarket(value)}
+              className={clsx(
+                "min-h-11 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light",
+                market === value ? "bg-primary text-white" : "text-muted hover:text-white"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </Reveal>
 
       <div className="mx-auto mt-12 grid max-w-[820px] grid-cols-1 gap-5 md:mt-14 lg:grid-cols-2 lg:gap-6">
@@ -116,7 +133,7 @@ export function PricingCards() {
         ))}
       </div>
 
-      {pricingContent.note && (
+      {!isLocal && pricingContent.note && (
         <p className="mx-auto mt-6 max-w-[52rem] text-center text-sm leading-relaxed text-muted/90">
           {pricingContent.note}
         </p>
@@ -129,11 +146,27 @@ export function PricingCards() {
               <h3 className="text-xl font-semibold tracking-tight text-white">
                 {editing.label}
               </h3>
+              {editing.tiers ? (
+                <ul className="mt-6 w-full space-y-2">
+                  {editing.tiers.map((tier) => (
+                    <li key={tier.name} className="flex items-baseline justify-between border-b border-white/10 pb-2">
+                      <span className="text-sm text-muted">{tier.name}</span>
+                      <span className="text-xl font-medium text-ink">
+                        {tier.price}
+                        <span className="ml-1 text-xs text-muted">{editing.unit}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <>
               <p className="mt-6 text-sm text-muted">Starting at</p>
               <p className="mt-1 text-[2.8rem] font-medium leading-none tracking-[-0.04em] text-ink">
                 {editing.price}
                 <span className="ml-1 text-sm font-normal tracking-normal text-muted">{editing.unit}</span>
               </p>
+                </>
+              )}
               <p className="mt-4 text-sm leading-relaxed text-muted">{editing.tagline}</p>
               <button
                 type="button"
@@ -163,7 +196,7 @@ export function PricingCards() {
             {pricingContent.campaignTermsTitle}
           </p>
           <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-            {pricingContent.campaignTerms.map((term) => (
+            {terms.map((term) => (
               <li key={term} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
                 <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-primary-light/70" aria-hidden="true" />
                 <span>{term}</span>

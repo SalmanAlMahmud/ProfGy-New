@@ -12,6 +12,7 @@ export interface PricingPackage {
   tagline: string;
   features: string[];
   bestFor: string;
+  tiers?: { name: string; price: string }[];
   featured?: boolean;
 }
 
@@ -45,10 +46,9 @@ export const pricingContent: PricingContent = {
     {
       id: "starter",
       label: "Foundation",
-      price: "$2,800",
-      offerPrice: SHOW_OFFER ? "$2,100" : undefined,
+      price: "$3,600",
+      offerPrice: SHOW_OFFER ? "$2,700" : undefined,
       unit: "/90 days",
-      
       tagline: "Build your personal brand from the ground up.",
       features: [
         "Personal brand strategy & positioning",
@@ -69,8 +69,8 @@ export const pricingContent: PricingContent = {
     {
       id: "growth",
       label: "Ongoing",
-      price: "$1,000",
-      offerPrice: SHOW_OFFER ? "$750" : undefined,
+      price: "$1,500",
+      offerPrice: SHOW_OFFER ? "$1,125" : undefined,
       unit: "/month",
       featured: true,
       tagline: "Stay consistent, keep growing, build lasting authority.",
@@ -111,3 +111,49 @@ export const pricingContent: PricingContent = {
     },
   ],
 };
+
+// ---------- Bangladesh (BDT) pricing ----------
+
+const [intlFoundation, intlOngoing, intlEditing] = pricingContent.packages;
+
+export const localTerms: string[] = [
+  ...(SHOW_OFFER ? ["25% launch offer applies to the Foundation program only"] : []),
+  "Editing price per reel depends on the level of editing needed",
+  "Paid advertising/media buying is not included",
+  "Results and views are not guaranteed; strategy is continuously optimized based on performance",
+];
+
+export const localPackages: PricingPackage[] = [
+  {
+    ...intlFoundation,
+    price: "৳75,000",
+    offerPrice: SHOW_OFFER ? "৳56,250" : undefined,
+    features: [
+      "36 professionally edited reels",
+      "16 carousels",
+      "3 professional shooting sessions",
+      "Personal brand positioning",
+      "Content strategy & planning",
+      "Scriptwriting",
+      "Social media optimization",
+      "Reel covers",
+      "Content calendar",
+    ],
+  },
+  {
+    ...intlOngoing,
+    price: "৳25,000",
+    offerPrice: undefined,
+    offerNote: undefined,
+  },
+  {
+    ...intlEditing,
+    price: "৳1,500",
+    unit: "/reel",
+    tiers: [
+      { name: "Basic", price: "৳1,500" },
+      { name: "Advanced", price: "৳2,000" },
+      { name: "Premium", price: "৳3,000+" },
+    ],
+  },
+];
